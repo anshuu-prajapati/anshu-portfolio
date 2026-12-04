@@ -11,7 +11,7 @@ const jsonLd = {
       '@type': 'Person',
       '@id': `${SITE.url}/#person`,
       name: SITE.name,
-      alternateName: ['Anshu', 'anshuu-prajapati'],
+      alternateName: [SITE.alias, 'Anshu', 'anshuu-prajapati'],
       jobTitle: 'AI Engineer',
       description: SITE.description,
       url: SITE.url,
@@ -20,7 +20,7 @@ const jsonLd = {
       address: { '@type': 'PostalAddress', addressLocality: 'Delhi', addressCountry: 'IN' },
       worksFor: { '@type': 'Organization', name: 'Maaze Underwriting Pvt Solutions' },
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'Indira Gandhi National Open University' },
-      knowsAbout: KEYWORDS.slice(2),
+      knowsAbout: KEYWORDS.slice(4),
       award: ['Winner, DS2S International Hackathon', 'Smart India Hackathon finalist', 'GDG Program Achievement'],
       hasCredential: [
         { '@type': 'EducationalOccupationalCredential', name: 'AI/ML Certification', recognizedBy: { '@type': 'Organization', name: 'IBM' } },
@@ -29,7 +29,7 @@ const jsonLd = {
       sameAs: [...SOCIALS.map((s) => s.href), 'https://clip.anshu.tech', 'https://me.anshu.tech'],
     },
     { '@type': 'ProfilePage', '@id': `${SITE.url}/#profile`, url: SITE.url, name: SITE.title, mainEntity: { '@id': `${SITE.url}/#person` } },
-    { '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: SITE.url, name: `${SITE.name} – AI Engineer`, publisher: { '@id': `${SITE.url}/#person` } },
+    { '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: SITE.url, name: `${SITE.name} (${SITE.alias}) – AI Engineer`, alternateName: SITE.alias, publisher: { '@id': `${SITE.url}/#person` } },
   ],
 };
 
@@ -242,7 +242,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer><div className="wrap"><span>Anshu Prajapati, AI Engineer, Delhi</span><q>If it doesn’t survive real users, real edge cases and real load, it isn’t done.</q></div></footer>
+      <footer><div className="wrap"><span>Anshu Prajapati ({SITE.alias}), AI Engineer, Delhi</span><q>If it doesn’t survive real users, real edge cases and real load, it isn’t done.</q></div></footer>
 
       <Effects />
     </>

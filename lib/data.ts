@@ -4,9 +4,10 @@ export const SITE = {
   url: 'https://anshu.tech',
   name: 'Anshu Prajapati',
   email: 'anshuuprajapati01@gmail.com',
-  title: 'Anshu Prajapati | AI Engineer – Agentic AI, RAG & LLM Systems',
+  alias: 'Anshu AI',
+  title: 'Anshu Prajapati (Anshu AI) | AI Engineer – Agentic AI, RAG & LLM Systems',
   description:
-    'Anshu Prajapati is an AI Engineer in Delhi, India, building production agentic AI, RAG, voice AI agents, MCP servers and computer vision systems with LangGraph, AWS Bedrock and FastAPI.',
+    'Anshu Prajapati (Anshu AI) is an AI Engineer in Delhi, India, building production agentic AI, RAG, voice AI agents, MCP servers and computer vision systems with LangGraph, AWS Bedrock and FastAPI.',
   tagline:
     'I build AI agents that pick up the phone, read the passport and count the passengers, then keep them running in production.',
   resumePdf: '/resume/Anshu_Prajapati_AI_Engineer_Resume.pdf',
@@ -26,6 +27,8 @@ export const SOCIALS = [
 export const KEYWORDS = [
   'Anshu Prajapati',
   'Anshu Prajapati AI Engineer',
+  'Anshu AI',
+  'Anshu Prajapati AI',
   'AI Engineer',
   'AI Engineer Delhi',
   'AI Engineer India',
