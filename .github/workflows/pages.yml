@@ -26,9 +26,20 @@ jobs:
           node-version: 22
           cache: npm
 
-      - uses: actions/configure-pages@v5
+      - id: pages
+        uses: actions/configure-pages@v5
         with:
           enablement: true
+
+      # With a custom domain set (Settings → Pages), base_path is empty and base_url is https://anshu.tech.
+      # Without one, the site builds for https://anshuu-prajapati.github.io/anshu-portfolio.
+      - id: site
+        name: Resolve site URL
+        run: |
+          url="${{ steps.pages.outputs.base_url }}"
+          url="https://${url#*://}"
+          echo "url=${url%/}" >> "$GITHUB_OUTPUT"
+          echo "Building for ${url%/} (base path: '${{ steps.pages.outputs.base_path }}')"
 
       - name: Install
         run: npm ci
@@ -37,8 +48,8 @@ jobs:
         run: npm run build && touch out/.nojekyll
         env:
           GITHUB_PAGES: 'true'
-          # Served at the root of the custom domain anshu.tech (Settings → Pages → Custom domain).
-          NEXT_PUBLIC_SITE_URL: https://anshu.tech
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          NEXT_PUBLIC_SITE_URL: ${{ steps.site.outputs.url }}
           NEXT_TELEMETRY_DISABLED: 1
 
       - uses: actions/upload-pages-artifact@v3
