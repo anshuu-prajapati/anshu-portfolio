@@ -1,7 +1,9 @@
 // All site content lives here, so updating the portfolio never means touching layout code.
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+
 export const SITE = {
-  url: 'https://anshu.tech',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://anshu.tech',
   name: 'Anshu Prajapati',
   email: 'anshuuprajapati01@gmail.com',
   alias: 'Anshu AI',
@@ -10,8 +12,8 @@ export const SITE = {
     'Anshu Prajapati (Anshu AI) is an AI Engineer in Delhi, India, building production agentic AI, RAG, voice AI agents, MCP servers and computer vision systems with LangGraph, AWS Bedrock and FastAPI.',
   tagline:
     'I build AI agents that pick up the phone, read the passport and count the passengers, then keep them running in production.',
-  resumePdf: '/resume/Anshu_Prajapati_AI_Engineer_Resume.pdf',
-  resumeDocx: '/resume/Anshu_Prajapati_AI_Engineer_Resume.docx',
+  resumePdf: `${basePath}/resume/Anshu_Prajapati_AI_Engineer_Resume.pdf`,
+  resumeDocx: `${basePath}/resume/Anshu_Prajapati_AI_Engineer_Resume.docx`,
   twitter: '@anshuuprajapati',
 };
 

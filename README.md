@@ -23,12 +23,16 @@ npm run build && npm start   # production check
 
 To update the résumé, replace the two files in `public/resume/` and keep the same file names.
 
-## Deploy (Vercel)
+## Deploy (GitHub Pages)
 
-1. Push this folder to a GitHub repo and import it in Vercel. No settings needed.
-2. In Vercel → Domains, add `anshu.tech` and `www.anshu.tech`. Point `www` to the apex domain.
-3. In [Google Search Console](https://search.google.com/search-console), add `anshu.tech` and submit `https://anshu.tech/sitemap.xml`.
-4. Paste the Search Console verification token into `verification` in `app/layout.tsx`, then redeploy.
+The `Deploy to GitHub Pages` workflow builds a static export and publishes it at
+`https://anshuu-prajapati.github.io/anshu-portfolio/` whenever changes are pushed
+to `master`. The Pages build uses the repository path as its base path so links,
+résumé downloads, and generated metadata work at that URL. The existing
+`anshu.tech` server deployment remains separate.
+
+To use a custom domain instead, configure its DNS with GitHub Pages and update
+the Pages build URL and base path in `.github/workflows/pages.yml`.
 
 ## Ranking checklist
 

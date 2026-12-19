@@ -5,6 +5,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   return [
     { url: SITE.url, lastModified: now, changeFrequency: 'monthly', priority: 1 },
-    { url: `${SITE.url}${SITE.resumePdf}`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${SITE.url}/resume/Anshu_Prajapati_AI_Engineer_Resume.pdf`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
   ];
 }

@@ -8,7 +8,7 @@ const body = Geist({ subsets: ['latin'], variable: '--font-body', display: 'swap
 const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE.url),
+  metadataBase: new URL(`${SITE.url}/`),
   title: { default: SITE.title, template: `%s | ${SITE.name}, AI Engineer` },
   description: SITE.description,
   applicationName: `${SITE.name} – AI Engineer`,
@@ -16,12 +16,12 @@ export const metadata: Metadata = {
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,
   publisher: SITE.name,
-  alternates: { canonical: '/' },
+  alternates: { canonical: SITE.url },
   category: 'technology',
   formatDetection: { telephone: false, email: false, address: false },
   openGraph: {
     type: 'profile',
-    url: '/',
+    url: SITE.url,
     siteName: `${SITE.name} – AI Engineer`,
     title: SITE.title,
     description: SITE.description,
