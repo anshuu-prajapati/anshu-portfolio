@@ -37,8 +37,8 @@ jobs:
         run: npm run build && touch out/.nojekyll
         env:
           GITHUB_PAGES: 'true'
-          NEXT_PUBLIC_BASE_PATH: /anshu-portfolio
-          NEXT_PUBLIC_SITE_URL: https://anshuu-prajapati.github.io/anshu-portfolio
+          # Served at the root of the custom domain anshu.tech (Settings → Pages → Custom domain).
+          NEXT_PUBLIC_SITE_URL: https://anshu.tech
           NEXT_TELEMETRY_DISABLED: 1
 
       - uses: actions/upload-pages-artifact@v3

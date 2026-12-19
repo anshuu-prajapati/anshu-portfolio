@@ -4,7 +4,7 @@ const isGitHubPages = process.env.GITHUB_PAGES === 'true';
 const nextConfig = {
   reactStrictMode: true,
   ...(isGitHubPages
-    ? { output: 'export', basePath: '/anshu-portfolio' }
+    ? { output: 'export', basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined }
     : { output: 'standalone' }),
   poweredByHeader: false,
   compress: true,

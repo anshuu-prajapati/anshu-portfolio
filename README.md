@@ -26,7 +26,7 @@ To update the résumé, replace the two files in `public/resume/` and keep the s
 ## Deploy (GitHub Pages)
 
 The `Deploy to GitHub Pages` workflow builds a static export and publishes it at
-`https://anshuu-prajapati.github.io/anshu-portfolio/` whenever changes are pushed
+`https://anshu.tech` (custom domain) whenever changes are pushed
 to `master`. The Pages build uses the repository path as its base path so links,
 résumé downloads, and generated metadata work at that URL. The existing
 `anshu.tech` server deployment remains separate.

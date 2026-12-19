@@ -1,8 +1,7 @@
 name: Deploy to anshu.tech
 
+# anshu.tech now runs on GitHub Pages (pages.yml). This EC2 deploy is kept for manual use only.
 on:
-  push:
-    branches: [master]
   workflow_dispatch:
 
 concurrency:
