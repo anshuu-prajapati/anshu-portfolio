@@ -8,7 +8,8 @@ const body = Geist({ subsets: ['latin'], variable: '--font-body', display: 'swap
 const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(`${SITE.url}/`),
+  // Origin only: Next adds the Pages base path to generated image URLs itself.
+  metadataBase: new URL(new URL(SITE.url).origin),
   title: { default: SITE.title, template: `%s | ${SITE.name}, AI Engineer` },
   description: SITE.description,
   applicationName: `${SITE.name} – AI Engineer`,
